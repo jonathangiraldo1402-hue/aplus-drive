@@ -3,633 +3,635 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A+ DRIVE · Tenerife Executive Transfers — Jonathan</title>
-  <meta name="theme-color" content="#0B0F19" />
+  <title>A+ DRIVE · Traslados Privados</title>
   <style>
     :root {
-      --bg: #0B0F19;
-      --card: #12192A;
-      --card-2: #182238;
-      --text: #F8FAFC;
-      --muted: #94A3B8;
-      --gold: #F59E0B;
-      --wa: #22C55E;
-      --border: rgba(255, 255, 255, 0.08);
-      --ok: #10B981;
+      --bg: #0b0f17;
+      --card: #131a26;
+      --card-2: #1a2333;
+      --text: #f3f6fb;
+      --muted: #9aa7bd;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --border: #273247;
+      --ok: #10b981;
+      --warn: #38bdf8;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; }
     body {
+      margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(180deg, #0B0F19 0%, #0E1525 100%);
+      background: var(--bg);
       color: var(--text);
-      min-height: 100vh;
-      padding-bottom: 56px;
+      line-height: 1.45;
     }
-    .wrap { max-width: 680px; margin: 0 auto; padding: 16px; }
-    .top-panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 16px;
-      margin-bottom: 14px;
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 15, 23, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    .brand-row {
+    .brand {
       display: flex;
       align-items: center;
       gap: 10px;
-      margin-bottom: 14px;
       cursor: pointer;
       user-select: none;
     }
-    .logo-box {
-      width: 40px; height: 36px; border-radius: 10px;
-      background: var(--gold); color: #0B0F19;
-      font-weight: 900; font-size: 16px;
-      display: grid; place-items: center;
+    .logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #111;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
     }
-    .brand-name { font-weight: 800; font-size: 16px; letter-spacing: 0.3px; }
-    .direct-pill {
-      font-size: 11px; font-weight: 800; color: var(--gold);
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      padding: 4px 9px; border-radius: 999px;
-    }
-    .nav-bar {
-      display: grid; grid-template-columns: 1fr 1.2fr 1.3fr; gap: 8px;
-      background: var(--card-2); padding: 6px; border-radius: 14px;
+    .tabs { display: flex; gap: 8px; }
+    button {
       border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
     }
-    .nav-btn {
-      border: 1px solid transparent; background: transparent; color: var(--muted);
-      border-radius: 10px; padding: 9px 8px; font-size: 12px; font-weight: 700;
-      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
+    button.primary {
+      background: var(--accent);
+      color: #111;
+      border-color: var(--accent);
     }
-    .nav-btn.active { background: var(--gold); color: #0B0F19; }
+    button.primary:hover { background: var(--accent-hover); }
+    button.secondary { background: #1f2d44; border-color: #35507a; }
+    button.small { padding: 7px 10px; font-size: 13px; }
+    main { max-width: 960px; margin: 20px auto; padding: 0 16px 48px; }
     .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 20px; padding: 18px; margin-bottom: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
     }
-    .hero-copy { color: #E2E8F0; font-size: 15px; line-height: 1.5; margin-bottom: 16px; }
-    .spec-pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--card-2); border: 1px solid var(--border); color: #F8FAFC;
-      font-size: 13px; font-weight: 600; padding: 9px 14px; border-radius: 12px;
-      margin-bottom: 8px; margin-right: 6px;
+    h2, h3 { margin: 0 0 12px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
     }
-    .driver-card {
-      margin-top: 10px; background: var(--card-2); border: 1px solid var(--border);
-      border-radius: 16px; padding: 16px;
+    label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
     }
-    .driver-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
-    .avatar-ring {
-      width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--gold);
-      background: rgba(245, 158, 11, 0.12); display: grid; place-items: center;
-      font-size: 20px; font-weight: 800; color: var(--gold); flex-shrink: 0;
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .status {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      font-size: 13px;
     }
-    .driver-sub { font-size: 12px; color: var(--muted); }
-    .driver-name { font-size: 19px; font-weight: 800; color: #FFFFFF; }
-    .stars { color: var(--gold); font-size: 14px; letter-spacing: 1px; }
-    .rating-txt { font-size: 13px; color: var(--muted); margin-left: 6px; }
-    .wa-btn {
-      width: 100%; background: var(--wa); color: #062110; border: none;
-      border-radius: 12px; padding: 13px 16px; font-size: 15px; font-weight: 800;
-      cursor: pointer; text-decoration: none; display: flex; align-items: center;
-      justify-content: center; gap: 8px;
+    .booking {
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 12px;
     }
-    h2 { font-size: 18px; margin-bottom: 12px; color: #FFFFFF; }
-    .seg-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
-    .seg-btn {
-      background: var(--card-2); border: 1px solid var(--border); color: #E2E8F0;
-      padding: 10px; border-radius: 12px; font-weight: 700; font-size: 13px; cursor: pointer;
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #273247;
     }
-    .seg-btn.active {
-      border-color: var(--gold); background: rgba(245, 158, 11, 0.15); color: var(--gold);
+    .badge.paid { background: rgba(16, 185, 129, 0.2); color: var(--ok); }
+    .badge.sent { background: rgba(56, 189, 248, 0.2); color: var(--warn); }
+    .qr-box {
+      background: #fff;
+      color: #111;
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      max-width: 340px;
+      margin-top: 12px;
     }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-    .chip {
-      background: var(--card-2); border: 1px solid var(--border); color: #E2E8F0;
-      padding: 7px 11px; border-radius: 999px; font-size: 12px; cursor: pointer;
-    }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
-    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
-    input, select {
-      width: 100%; background: var(--card-2); border: 1px solid var(--border);
-      color: #FFFFFF; padding: 10px 12px; border-radius: 10px; font-size: 14px;
-    }
-    .total-box {
-      margin-top: 12px; background: var(--card-2);
-      border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 14px;
-      padding: 14px; display: flex; justify-content: space-between; align-items: center;
-    }
-    .total-price { font-size: 24px; font-weight: 900; color: var(--gold); }
-    .gold-btn {
-      width: 100%; margin-top: 12px; background: var(--gold); color: #0B0F19;
-      border: none; border-radius: 12px; padding: 13px 16px; font-size: 15px;
-      font-weight: 800; cursor: pointer;
-    }
-    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-    .kpi { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 11px; }
-    .kpi-lbl { font-size: 11px; color: var(--muted); }
-    .kpi-v { font-size: 18px; font-weight: 800; color: var(--gold); margin-top: 3px; }
-    .booking-row {
-      background: var(--card-2); border: 1px solid var(--border); border-radius: 12px;
-      padding: 11px; margin-bottom: 8px; display: flex; flex-direction: column; gap: 8px;
-    }
-    .booking-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .booking-actions { display: flex; gap: 8px; align-items: center; }
-    .qr-card { background: #FFFFFF; color: #0B0F19; border-radius: 16px; padding: 16px; text-align: center; margin-top: 10px; }
-    .hidden { display: none; }
-    .notice {
-      background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35);
-      color: #FDE68A; font-size: 12px; padding: 10px 12px; border-radius: 10px; margin-top: 10px;
-    }
-    .sync-ok { color: var(--ok); font-size: 12px; font-weight: 700; margin-bottom: 10px; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="top-panel">
-      <div class="brand-row" id="logoTap">
-        <div class="logo-box">A+</div>
-        <div class="brand-name">A+ DRIVE</div>
-        <span class="direct-pill">DIRECT APP</span>
-      </div>
-      <div class="nav-bar" id="navBar">
-        <button class="nav-btn" id="btnInstall" onclick="installHelp()">⬇ Instalar App</button>
-        <button class="nav-btn active" id="btnClient" onclick="setMode('client')">🚗 Vista Cliente</button>
-        <button class="nav-btn" id="btnDriver" onclick="setMode('driver')">⚙ Panel Conductor</button>
+  <header>
+    <div class="brand" id="brandLogo">
+      <div class="logo">A+</div>
+      <div>
+        <div style="font-weight:800;">A+ DRIVE</div>
+        <div class="muted" id="headerVehicle">Berlina Ejecutiva · BMW Serie 1</div>
       </div>
     </div>
+    <div class="tabs">
+      <button id="btnClientView" class="primary">Vista Cliente</button>
+      <button id="btnDriverView">Panel Conductor</button>
+    </div>
+  </header>
 
-    <div id="clientView">
-      <div class="card">
-        <p class="hero-copy">
-          Servicio privado de chófer profesional. Puntualidad garantizada, seguimiento de vuelos en tiempo real y tarifa cerrada sin sorpresas.
-        </p>
-
+  <main>
+    <!-- VISTA CLIENTE -->
+    <section id="clientView" class="card">
+      <h2>Solicitar traslado privado</h2>
+      <div class="grid">
         <div>
-          <span class="spec-pill" id="specVehicle">🚗 Berlina Ejecutiva · BMW Serie 1</span>
-          <span class="spec-pill" id="specPax">👥 Máx. 4 Pasajeros</span>
-          <span class="spec-pill" id="specBags">🧳 Máx. 3 Maletas</span>
+          <label for="cName">Nombre del pasajero</label>
+          <input id="cName" placeholder="Ej. Laura Gómez" />
         </div>
-
-        <div class="driver-card">
-          <div class="driver-head">
-            <div class="avatar-ring" id="driverInitials">J</div>
-            <div>
-              <div class="driver-sub">Tu Conductor Privado</div>
-              <div class="driver-name" id="driverDisplayName">Jonathan</div>
-              <div>
-                <span class="stars">★★★★★</span>
-                <span class="rating-txt" id="ratingText">(4.98 · +420 viajes)</span>
-              </div>
-            </div>
-          </div>
-          <a class="wa-btn" id="waDirectLink" href="https://wa.me/34653499260" target="_blank" rel="noopener">
-            💬 Contactar por WhatsApp
-          </a>
+        <div>
+          <label for="cPhone">Teléfono / WhatsApp</label>
+          <input id="cPhone" placeholder="+34 600 000 000" />
+        </div>
+        <div>
+          <label for="cPickup">Recogida</label>
+          <input id="cPickup" placeholder="Aeropuerto Tenerife Sur (TFS)" />
+        </div>
+        <div>
+          <label for="cDropoff">Destino</label>
+          <input id="cDropoff" placeholder="Costa Adeje / Santa Cruz" />
+        </div>
+        <div>
+          <label for="cKm">Distancia estimada (km)</label>
+          <input id="cKm" type="number" min="1" step="0.5" value="20" />
+        </div>
+        <div>
+          <label for="cDate">Fecha y hora</label>
+          <input id="cDate" type="datetime-local" />
         </div>
       </div>
 
-      <div class="card">
-        <h2>Configura tu traslado</h2>
-        <div class="seg-row">
-          <button class="seg-btn active" id="segRoute" onclick="setType('route')">Traslado Punto a Punto</button>
-          <button class="seg-btn" id="segHourly" onclick="setType('hourly')">Por Horas</button>
-        </div>
+      <div class="status" id="fareEstimate">Tarifa estimada: 48,00 €</div>
 
-        <div id="routeBox">
-          <div class="chips">
-            <button type="button" class="chip" onclick="pickRoute('Aeropuerto Tenerife Norte (TFN)', 'Santa Cruz / La Laguna', 18)">TFN ↔ Santa Cruz / La Laguna</button>
-            <button type="button" class="chip" onclick="pickRoute('Aeropuerto Tenerife Norte (TFN)', 'Costa Adeje / Sur', 82)">TFN ↔ Costa Adeje</button>
-            <button type="button" class="chip" onclick="pickRoute('Aeropuerto Tenerife Sur (TFS)', 'Costa Adeje', 18)">TFS ↔ Costa Adeje</button>
-          </div>
-          <div class="grid-2">
-            <div>
-              <label for="inpOrigin">Origen</label>
-              <input id="inpOrigin" type="text" value="Aeropuerto Tenerife Norte (TFN)" oninput="recalc()" />
-            </div>
-            <div>
-              <label for="inpDest">Destino</label>
-              <input id="inpDest" type="text" value="Santa Cruz de Tenerife" oninput="recalc()" />
-            </div>
-          </div>
-          <div class="grid-2" style="margin-top:10px;">
-            <div>
-              <label for="inpKm">Distancia (km)</label>
-              <input id="inpKm" type="number" min="1" value="18" oninput="recalc()" />
-            </div>
-            <div>
-              <label for="inpDate">Fecha y hora</label>
-              <input id="inpDate" type="datetime-local" />
-            </div>
-          </div>
-        </div>
-
-        <div id="hourlyBox" class="hidden">
-          <div class="grid-2">
-            <div>
-              <label for="inpHours">Horas</label>
-              <input id="inpHours" type="number" min="1" max="24" value="4" oninput="recalc()" />
-            </div>
-            <div>
-              <label for="inpPickup">Lugar de recogida</label>
-              <input id="inpPickup" type="text" value="La Laguna / El Rosario" />
-            </div>
-          </div>
-        </div>
-
-        <div class="grid-2" style="margin-top:10px;">
-          <div>
-            <label for="inpClient">Tu nombre</label>
-            <input id="inpClient" type="text" placeholder="Nombre del pasajero" />
-          </div>
-          <div>
-            <label for="inpNote">Vuelo o teléfono</label>
-            <input id="inpNote" type="text" placeholder="Ej. Vuelo Binter / +34..." />
-          </div>
-        </div>
-
-        <div class="total-box">
-          <div>
-            <div style="font-size:12px;color:var(--muted);">Tarifa cerrada estimada</div>
-            <div style="font-size:12px;color:#CBD5E1;" id="calcDetail">Base + 18 km</div>
-          </div>
-          <div class="total-price" id="calcTotal">45,00 €</div>
-        </div>
-
-        <button class="gold-btn" onclick="sendReservation()">Solicitar Reserva por WhatsApp</button>
+      <div class="row">
+        <button class="primary" id="btnSubmitBooking">Solicitar Reserva por WhatsApp</button>
+        <button class="secondary hidden" id="btnClientStripePay">Pagar con Stripe</button>
       </div>
-    </div>
+      <div class="status hidden" id="clientBookingFeedback"></div>
+    </section>
 
-    <div id="driverView" class="hidden">
-      <div class="card">
-        <h2>Panel del Conductor — Jonathan</h2>
-        <div class="sync-ok" id="cloudStatus">Nube conectada: https://tenerife-transfers-d7611-default-rtdb.europe-west1.firebasedatabase.app</div>
-        <div class="kpi-grid">
-          <div class="kpi">
-            <div class="kpi-lbl">Reservas</div>
-            <div class="kpi-v" id="kTrips">0</div>
-          </div>
-          <div class="kpi">
-            <div class="kpi-lbl">Total estimado</div>
-            <div class="kpi-v" id="kTotal">0,00 €</div>
-          </div>
-          <div class="kpi">
-            <div class="kpi-lbl">Comisión</div>
-            <div class="kpi-v" style="color:var(--ok);">0 %</div>
-          </div>
-        </div>
-        <button class="chip" style="margin-bottom:10px;" onclick="pullCloudBookings(true)">↻ Sincronizar ahora</button>
-        <div id="tripsList"></div>
-      </div>
-
+    <!-- PANEL CONDUCTOR -->
+    <section id="driverView" class="hidden">
       <div class="card">
         <h2>Nube en Tiempo Real (Firebase Realtime Database)</h2>
-        <label for="cfgFirebaseUrl">URL de Firebase Realtime Database</label>
-        <input id="cfgFirebaseUrl" type="text" />
-        <button class="gold-btn" onclick="connectCloud()">Conectar y Sincronizar Nube</button>
+        <label for="fbUrl">URL de Firebase Realtime Database</label>
+        <input id="fbUrl" value="https://tenerife-transfers-d7611-default-rtdb.europe-west1.firebasedatabase.app" />
+        <div class="row">
+          <button class="primary" id="btnSyncFirebase">Conectar y Sincronizar Nube</button>
+        </div>
+        <div class="status" id="fbStatus">Listo para sincronizar.</div>
       </div>
 
       <div class="card">
-        <h2>Ajustes del Conductor y Vehículo</h2>
-        <div class="grid-2">
-          <div><label for="cfgName">Nombre del conductor</label><input id="cfgName" type="text" /></div>
-          <div><label for="cfgPhone">WhatsApp (+34...)</label><input id="cfgPhone" type="text" /></div>
-          <div><label for="cfgVehicle">Vehículo</label><input id="cfgVehicle" type="text" /></div>
-          <div><label for="cfgPax">Pasajeros / Maletas</label><input id="cfgPax" type="text" /></div>
-          <div><label for="cfgBase">Tarifa base (€)</label><input id="cfgBase" type="number" step="0.5" /></div>
-          <div><label for="cfgKm">Precio por km (€)</label><input id="cfgKm" type="number" step="0.1" /></div>
+        <h2>Ajustes del Conductor, Vehículo y Stripe</h2>
+        <div class="grid">
+          <div>
+            <label for="sDriver">Nombre del conductor</label>
+            <input id="sDriver" value="Jonathan" />
+          </div>
+          <div>
+            <label for="sWhatsapp">WhatsApp (+34...)</label>
+            <input id="sWhatsapp" value="+34653499260" />
+          </div>
+          <div>
+            <label for="sVehicle">Vehículo</label>
+            <input id="sVehicle" value="Berlina Ejecutiva · BMW Serie 1" />
+          </div>
+          <div>
+            <label for="sCapacity">Pasajeros / Maletas</label>
+            <input id="sCapacity" value="Máx. 4 Pasajeros / Máx. 3 Maletas" />
+          </div>
+          <div>
+            <label for="sBaseFare">Tarifa base (€)</label>
+            <input id="sBaseFare" type="number" step="0.5" value="18" />
+          </div>
+          <div>
+            <label for="sPerKm">Precio por km (€)</label>
+            <input id="sPerKm" type="number" step="0.1" value="1.5" />
+          </div>
         </div>
-        <button class="gold-btn" onclick="saveCfg()">Guardar Cambios</button>
-        <div class="notice" id="cfgStatus">Configurado para Jonathan · +34 653 499 260 · BMW Serie 1.</div>
+        <div style="margin-top:12px;">
+          <label for="sStripeDefault">Enlace de pago Stripe por defecto (Payment Link)</label>
+          <input id="sStripeDefault" type="url" placeholder="https://buy.stripe.com/..." />
+          <div class="muted" style="margin-top:4px;">
+            Se usará como respaldo si una reserva no tiene un enlace de Stripe propio asignado.
+          </div>
+        </div>
+        <div class="row">
+          <button class="primary" id="btnSaveSettings">Guardar Cambios</button>
+        </div>
+        <div class="status" id="settingsStatus">Configurado para Jonathan · +34653499260 · Berlina Ejecutiva · BMW Serie 1.</div>
+      </div>
+
+      <div class="card">
+        <h2>Reservas y Enlaces de Pago Stripe</h2>
+        <div id="bookingsList"></div>
       </div>
 
       <div class="card">
         <h2>Código QR para Pasajeros</h2>
-        <input id="qrLink" type="text" oninput="drawQr()" />
-        <div class="qr-card">
-          <img id="qrImage" alt="QR de reserva" width="200" height="200" />
-          <div style="font-weight:800;margin-top:8px;" id="qrTitle">Jonathan · +34 653 499 260</div>
-          <div style="font-size:12px;color:#475569;" id="qrSub"></div>
+        <label for="qrUrlInput">URL del QR</label>
+        <input id="qrUrlInput" value="https://jonathangiraldo1402-hue.github.io/aplus-drive/?mode=client" />
+        <div class="qr-box">
+          <canvas id="qrCanvas" width="220" height="220"></canvas>
+          <div style="font-weight:700; margin-top:8px;" id="qrDriverLabel">Jonathan · +34653499260</div>
+          <div style="font-size:12px; word-break:break-all;" id="qrTextLabel"></div>
         </div>
       </div>
-    </div>
-  </div>
+    </section>
+  </main>
 
   <script>
-    const CFG_KEY = "aplus_jonathan_cfg_v2";
-    const TRIPS_KEY = "aplus_jonathan_trips_v2";
-    const DEFAULT_FIREBASE_URL = "https://tenerife-transfers-d7611-default-rtdb.europe-west1.firebasedatabase.app";
-
-    const defaults = {
+    const DEFAULT_SETTINGS = {
       driver: "Jonathan",
-      phone: "+34653499260",
+      whatsapp: "+34653499260",
       vehicle: "Berlina Ejecutiva · BMW Serie 1",
-      paxText: "Máx. 4 Pasajeros",
-      bagsText: "Máx. 3 Maletas",
+      capacity: "Máx. 4 Pasajeros / Máx. 3 Maletas",
       baseFare: 18,
       perKm: 1.5,
-      perHour: 45,
-      firebaseUrl: DEFAULT_FIREBASE_URL
+      defaultStripeLink: "",
+      qrUrl: "https://jonathangiraldo1402-hue.github.io/aplus-drive/?mode=client",
+      firebaseUrl: "https://tenerife-transfers-d7611-default-rtdb.europe-west1.firebasedatabase.app"
     };
 
-    let cfg = loadCfg();
-    let trips = loadTrips();
-    let modeType = "route";
+    const STORAGE_KEYS = {
+      settings: "aplus_drive_settings_v1",
+      bookings: "aplus_drive_bookings_v1"
+    };
 
-    function cleanFirebaseUrl(u) {
-      return (u || DEFAULT_FIREBASE_URL).trim().replace(/\/+$/, "");
-    }
+    let settings = loadSettings();
+    let bookings = loadBookings();
+    let logoClicks = 0;
 
-    function loadCfg() {
+    function isSafeUrl(url) {
+      if (!url) return false;
       try {
-        const s = localStorage.getItem(CFG_KEY);
-        const parsed = s ? JSON.parse(s) : {};
-        return { ...defaults, ...parsed, firebaseUrl: cleanFirebaseUrl(parsed.firebaseUrl || DEFAULT_FIREBASE_URL) };
-      } catch (_) {
-        return { ...defaults };
+        const parsed = new URL(url.trim());
+        return parsed.protocol === "https:";
+      } catch {
+        return false;
       }
     }
 
-    function loadTrips() {
+    function loadSettings() {
       try {
-        const s = localStorage.getItem(TRIPS_KEY);
-        return s ? JSON.parse(s) : [];
-      } catch (_) {
+        return { ...DEFAULT_SETTINGS, ...JSON.parse(localStorage.getItem(STORAGE_KEYS.settings) || "{}") };
+      } catch {
+        return { ...DEFAULT_SETTINGS };
+      }
+    }
+
+    function loadBookings() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.bookings) || "[]");
+      } catch {
         return [];
       }
     }
 
-    function saveLocalTrips() {
-      localStorage.setItem(TRIPS_KEY, JSON.stringify(trips));
+    function saveLocal() {
+      localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(settings));
+      localStorage.setItem(STORAGE_KEYS.bookings, JSON.stringify(bookings));
     }
 
-    function digitsOnly(p) {
-      return (p || "").replace(/[^0-9]/g, "");
+    function cleanFbBase(url) {
+      return (url || "").trim().replace(/\/+$/, "");
     }
 
-    async function pushCloudBooking(booking) {
-      const base = cleanFirebaseUrl(cfg.firebaseUrl);
-      const id = String(booking.id);
-      const res = await fetch(`${base}/bookings/${encodeURIComponent(id)}.json`, {
+    async function syncSettingsToFirebase() {
+      const base = cleanFbBase(settings.firebaseUrl);
+      if (!base) return;
+      await fetch(`${base}/settings.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(settings)
+      });
+    }
+
+    async function syncBookingToFirebase(booking) {
+      const base = cleanFbBase(settings.firebaseUrl);
+      if (!base || !booking.id) return;
+      await fetch(`${base}/bookings/${encodeURIComponent(booking.id)}.json`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(booking)
       });
-      if (!res.ok) throw new Error("HTTP " + res.status);
     }
 
-    async function pullCloudBookings(showMsg = false) {
-      const base = cleanFirebaseUrl(cfg.firebaseUrl);
-      const statusEl = document.getElementById("cloudStatus");
+    async function pullFromFirebase() {
+      const base = cleanFbBase(settings.firebaseUrl);
+      const statusEl = document.getElementById("fbStatus");
+      if (!base) return;
       try {
-        const res = await fetch(`${base}/bookings.json`);
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const data = await res.json();
-        const remoteList = data && typeof data === "object"
-          ? Object.entries(data).map(([k, v]) => ({ ...v, id: v && v.id ? String(v.id) : String(k) }))
-          : [];
-        remoteList.sort((a, b) => Number(b.id) - Number(a.id));
-        trips = remoteList;
-        saveLocalTrips();
-        drawTrips();
-        if (statusEl) statusEl.textContent = `Nube conectada: ${base} (${trips.length} reservas)`;
-        if (showMsg) {
-          document.getElementById("cfgStatus").textContent = `Sincronizado con Firebase (${trips.length} reservas).`;
+        const [sRes, bRes] = await Promise.all([
+          fetch(`${base}/settings.json`),
+          fetch(`${base}/bookings.json`)
+        ]);
+        if (sRes.ok) {
+          const remoteSettings = await sRes.json();
+          if (remoteSettings && typeof remoteSettings === "object") {
+            settings = { ...DEFAULT_SETTINGS, ...remoteSettings, firebaseUrl: base };
+          }
         }
+        if (bRes.ok) {
+          const remoteBookings = await bRes.json();
+          if (remoteBookings && typeof remoteBookings === "object") {
+            bookings = Object.values(remoteBookings).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          }
+        }
+        saveLocal();
+        hydrateUI();
+        statusEl.textContent = `Sincronizado con Firebase (${bookings.length} reservas).`;
       } catch (err) {
-        if (statusEl) statusEl.textContent = `Error de nube (${err.message}). Mostrando copia local.`;
+        statusEl.textContent = `Error al sincronizar con Firebase: ${err.message}`;
       }
     }
 
-    function connectCloud() {
-      cfg.firebaseUrl = cleanFirebaseUrl(document.getElementById("cfgFirebaseUrl").value);
-      localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
-      pullCloudBookings(true);
+    function calculateFare(km) {
+      const nKm = Math.max(0, Number(km) || 0);
+      return Number(settings.baseFare || 0) + nKm * Number(settings.perKm || 0);
     }
 
-    function renderUi() {
-      document.getElementById("driverDisplayName").textContent = cfg.driver;
-      document.getElementById("driverInitials").textContent = (cfg.driver || "J").trim().charAt(0).toUpperCase();
-      document.getElementById("specVehicle").textContent = "🚗 " + cfg.vehicle;
-      document.getElementById("specPax").textContent = "👥 " + cfg.paxText;
-      document.getElementById("specBags").textContent = "🧳 " + cfg.bagsText;
-
-      const d = digitsOnly(cfg.phone) || "34653499260";
-      document.getElementById("waDirectLink").href = "https://wa.me/" + d;
-
-      document.getElementById("cfgFirebaseUrl").value = cfg.firebaseUrl;
-      document.getElementById("cfgName").value = cfg.driver;
-      document.getElementById("cfgPhone").value = cfg.phone;
-      document.getElementById("cfgVehicle").value = cfg.vehicle;
-      document.getElementById("cfgPax").value = cfg.paxText + " / " + cfg.bagsText;
-      document.getElementById("cfgBase").value = cfg.baseFare;
-      document.getElementById("cfgKm").value = cfg.perKm;
-
-      const qrEl = document.getElementById("qrLink");
-      if (!qrEl.value) {
-        const cleanUrl = window.location.href.split("?")[0];
-        qrEl.value = (cleanUrl.startsWith("http") ? cleanUrl : "https://kaleidoscopic-griffin-d37674.netlify.app/") + "?mode=client";
-      }
-      drawQr();
-      recalc();
-      drawTrips();
+    function renderEstimate() {
+      const km = document.getElementById("cKm").value;
+      const total = calculateFare(km).toFixed(2).replace(".", ",");
+      document.getElementById("fareEstimate").textContent = `Tarifa estimada: ${total} €`;
     }
 
-    function saveCfg() {
-      const pm = (document.getElementById("cfgPax").value || "").split("/");
-      cfg = {
-        ...cfg,
-        firebaseUrl: cleanFirebaseUrl(document.getElementById("cfgFirebaseUrl").value),
-        driver: document.getElementById("cfgName").value.trim() || "Jonathan",
-        phone: document.getElementById("cfgPhone").value.trim() || "+34653499260",
-        vehicle: document.getElementById("cfgVehicle").value.trim() || "Berlina Ejecutiva · BMW Serie 1",
-        paxText: (pm[0] || "Máx. 4 Pasajeros").trim(),
-        bagsText: (pm[1] || "Máx. 3 Maletas").trim(),
-        baseFare: parseFloat(document.getElementById("cfgBase").value) || 0,
-        perKm: parseFloat(document.getElementById("cfgKm").value) || 0
-      };
-      localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
-      renderUi();
-      document.getElementById("cfgStatus").textContent =
-        "Guardado: " + cfg.driver + " · " + cfg.phone + " · " + cfg.vehicle;
-    }
+    function hydrateUI() {
+      document.getElementById("headerVehicle").textContent = settings.vehicle;
+      document.getElementById("fbUrl").value = settings.firebaseUrl;
+      document.getElementById("sDriver").value = settings.driver;
+      document.getElementById("sWhatsapp").value = settings.whatsapp;
+      document.getElementById("sVehicle").value = settings.vehicle;
+      document.getElementById("sCapacity").value = settings.capacity;
+      document.getElementById("sBaseFare").value = settings.baseFare;
+      document.getElementById("sPerKm").value = settings.perKm;
+      document.getElementById("sStripeDefault").value = settings.defaultStripeLink || "";
+      document.getElementById("qrUrlInput").value = settings.qrUrl;
+      document.getElementById("settingsStatus").textContent =
+        `Configurado para ${settings.driver} · ${settings.whatsapp} · ${settings.vehicle}.`;
 
-    function setType(t) {
-      modeType = t;
-      document.getElementById("segRoute").classList.toggle("active", t === "route");
-      document.getElementById("segHourly").classList.toggle("active", t === "hourly");
-      document.getElementById("routeBox").classList.toggle("hidden", t !== "route");
-      document.getElementById("hourlyBox").classList.toggle("hidden", t !== "hourly");
-      recalc();
-    }
-
-    function pickRoute(o, d, km) {
-      document.getElementById("inpOrigin").value = o;
-      document.getElementById("inpDest").value = d;
-      document.getElementById("inpKm").value = km;
-      recalc();
-    }
-
-    function recalc() {
-      let amount = 0;
-      let detail = "";
-      if (modeType === "route") {
-        const km = Math.max(1, parseFloat(document.getElementById("inpKm").value) || 0);
-        amount = cfg.baseFare + km * cfg.perKm;
-        detail = "Base " + cfg.baseFare.toFixed(2) + " € + " + km + " km × " + cfg.perKm.toFixed(2) + " €";
+      const clientStripeBtn = document.getElementById("btnClientStripePay");
+      if (isSafeUrl(settings.defaultStripeLink)) {
+        clientStripeBtn.classList.remove("hidden");
+        clientStripeBtn.onclick = () => window.open(settings.defaultStripeLink.trim(), "_blank", "noopener,noreferrer");
       } else {
-        const hrs = Math.max(1, parseFloat(document.getElementById("inpHours").value) || 1);
-        amount = hrs * cfg.perHour;
-        detail = hrs + " h × " + cfg.perHour.toFixed(2) + " €/h";
+        clientStripeBtn.classList.add("hidden");
       }
-      document.getElementById("calcDetail").textContent = detail;
-      document.getElementById("calcTotal").textContent = amount.toFixed(2).replace(".", ",") + " €";
-      return amount;
+
+      renderEstimate();
+      renderBookings();
+      renderQR();
     }
 
-    async function registerReservation(booking) {
-      trips = [booking, ...trips.filter(t => String(t.id) !== String(booking.id))];
-      saveLocalTrips();
-      drawTrips();
-      try {
-        await pushCloudBooking(booking);
-      } catch (err) {
-        console.warn("Error subiendo reserva a Firebase:", err);
-      }
-    }
-
-    async function sendReservation() {
-      const amount = recalc();
-      const client = document.getElementById("inpClient").value.trim() || "Pasajero";
-      const note = document.getElementById("inpNote").value.trim();
-      const dt = document.getElementById("inpDate").value;
-      const desc = modeType === "route"
-        ? (document.getElementById("inpOrigin").value + " → " + document.getElementById("inpDest").value)
-        : ("Por horas (" + document.getElementById("inpHours").value + "h) · " + document.getElementById("inpPickup").value);
-
-      const id = String(Date.now());
-      const booking = {
-        id,
-        ref: "aplus-" + id,
-        client,
-        desc,
-        dt,
-        note,
-        amount,
-        paymentStatus: "pending"
-      };
-
-      await registerReservation(booking);
-
-      const lines = [
-        `Hola ${cfg.driver}, quiero solicitar un traslado:`,
-        `• Ref: ${booking.ref}`,
-        `• Pasajero: ${client}`,
-        `• Trayecto: ${desc}`,
-        dt ? `• Fecha/Hora: ${dt}` : "",
-        note ? `• Vuelo/Contacto: ${note}` : "",
-        `• Importe estimado: ${amount.toFixed(2).replace(".", ",")} €`
-      ].filter(Boolean).join("\n");
-
-      const d = digitsOnly(cfg.phone) || "34653499260";
-      window.open("https://wa.me/" + d + "?text=" + encodeURIComponent(lines), "_blank", "noopener");
-    }
-
-    async function updateStatus(id, paymentStatus) {
-      const target = trips.find(t => String(t.id) === String(id));
-      if (!target) return;
-      target.paymentStatus = paymentStatus;
-      saveLocalTrips();
-      try {
-        await pushCloudBooking(target);
-      } catch (err) {
-        console.warn("Error actualizando estado en Firebase:", err);
-      }
-    }
-
-    function drawTrips() {
-      const el = document.getElementById("tripsList");
-      const sum = trips.reduce((acc, r) => acc + (Number(r.amount) || 0), 0);
-      document.getElementById("kTrips").textContent = String(trips.length);
-      document.getElementById("kTotal").textContent = sum.toFixed(2).replace(".", ",") + " €";
-      if (!trips.length) {
-        el.innerHTML = '<p style="color:var(--muted);font-size:13px;">Sin reservas registradas todavía.</p>';
+    function renderBookings() {
+      const list = document.getElementById("bookingsList");
+      if (!bookings.length) {
+        list.innerHTML = `<div class="muted">No hay reservas todavía.</div>`;
         return;
       }
-      el.innerHTML = trips.map(r => {
-        const st = r.paymentStatus || "pending";
-        return (
-          '<div class="booking-row">' +
-            '<div class="booking-top">' +
-              '<div>' +
-                '<div style="font-weight:700;font-size:13px;">' + esc(r.client) + ' · ' + esc(r.desc) + '</div>' +
-                '<div style="font-size:11px;color:var(--muted);">' + esc(r.dt || "Por confirmar") + (r.note ? " · " + esc(r.note) : "") + '</div>' +
-                '<div style="font-size:11px;color:var(--muted);">Ref: ' + esc(r.ref || ("aplus-" + r.id)) + '</div>' +
-              '</div>' +
-              '<div style="font-weight:800;color:var(--gold);">' + Number(r.amount).toFixed(2).replace(".", ",") + ' €</div>' +
-            '</div>' +
-            '<div class="booking-actions">' +
-              '<select onchange="updateStatus(\'' + esc(r.id) + '\', this.value)">' +
-                '<option value="pending"' + (st === "pending" ? " selected" : "") + '>Pendiente</option>' +
-                '<option value="sent"' + (st === "sent" ? " selected" : "") + '>Enlace enviado</option>' +
-                '<option value="paid"' + (st === "paid" ? " selected" : "") + '>Pagado</option>' +
-              '</select>' +
-            '</div>' +
-          '</div>'
-        );
+
+      list.innerHTML = bookings.map((b) => {
+        const effectiveStripe = isSafeUrl(b.stripeLink) ? b.stripeLink.trim() : (isSafeUrl(settings.defaultStripeLink) ? settings.defaultStripeLink.trim() : "");
+        const badgeClass = b.paymentStatus === "paid" ? "paid" : (b.paymentStatus === "sent" ? "sent" : "");
+        const badgeText = b.paymentStatus === "paid" ? "Pagado" : (b.paymentStatus === "sent" ? "Enlace enviado" : "Pendiente");
+        return `
+          <div class="booking" data-id="${escapeAttr(b.id)}">
+            <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+              <strong>${escapeHtml(b.name || "Pasajero")} · ${Number(b.total || 0).toFixed(2)} €</strong>
+              <span class="badge ${badgeClass}">${badgeText}</span>
+            </div>
+            <div class="muted" style="margin-top:4px;">
+              ${escapeHtml(b.pickup || "")} → ${escapeHtml(b.dropoff || "")} · ${escapeHtml(b.phone || "")}
+            </div>
+            <div style="margin-top:10px;">
+              <label>Enlace de pago Stripe para esta reserva</label>
+              <input type="url" class="booking-stripe-input" value="${escapeAttr(b.stripeLink || "")}" placeholder="https://buy.stripe.com/..." />
+            </div>
+            <div class="row">
+              <button class="small primary btn-save-booking-stripe">Guardar enlace</button>
+              <button class="small secondary btn-open-stripe" ${effectiveStripe ? "" : "disabled"}>Abrir Stripe</button>
+              <button class="small btn-copy-stripe" ${effectiveStripe ? "" : "disabled"}>Copiar enlace</button>
+              <select class="booking-status-select" style="width:auto;">
+                <option value="pending" ${b.paymentStatus === "pending" ? "selected" : ""}>Pendiente</option>
+                <option value="sent" ${b.paymentStatus === "sent" ? "selected" : ""}>Enlace enviado</option>
+                <option value="paid" ${b.paymentStatus === "paid" ? "selected" : ""}>Pagado</option>
+              </select>
+            </div>
+          </div>
+        `;
       }).join("");
-    }
 
-    function esc(v) {
-      return String(v).replace(/[&<>"']/g, m => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[m]));
-    }
+      list.querySelectorAll(".booking").forEach((card) => {
+        const id = card.dataset.id;
+        const booking = bookings.find((x) => x.id === id);
+        if (!booking) return;
 
-    function drawQr() {
-      const url = document.getElementById("qrLink").value.trim() || "https://kaleidoscopic-griffin-d37674.netlify.app/?mode=client";
-      document.getElementById("qrTitle").textContent = cfg.driver + " · " + cfg.phone;
-      document.getElementById("qrSub").textContent = url;
-      document.getElementById("qrImage").src =
-        "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" + encodeURIComponent(url);
-    }
+        const input = card.querySelector(".booking-stripe-input");
+        const select = card.querySelector(".booking-status-select");
+        const openBtn = card.querySelector(".btn-open-stripe");
+        const copyBtn = card.querySelector(".btn-copy-stripe");
 
-    function setMode(m) {
-      const drv = m === "driver";
-      document.getElementById("clientView").classList.toggle("hidden", drv);
-      document.getElementById("driverView").classList.toggle("hidden", !drv);
-      document.getElementById("btnClient").classList.toggle("active", !drv);
-      document.getElementById("btnDriver").classList.toggle("active", drv);
-      if (drv) pullCloudBookings(false);
-    }
+        card.querySelector(".btn-save-booking-stripe").onclick = async () => {
+          const val = input.value.trim();
+          if (val && !isSafeUrl(val)) {
+            alert("Introduce un enlace válido que empiece por https://");
+            return;
+          }
+          booking.stripeLink = val;
+          saveLocal();
+          await syncBookingToFirebase(booking);
+          renderBookings();
+        };
 
-    function installHelp() {
-      alert("En Safari (iPhone/iPad): toca Compartir y luego 'Añadir a pantalla de inicio'. En Chrome (Android): toca el menú y 'Instalar aplicación'.");
-    }
+        select.onchange = async () => {
+          booking.paymentStatus = select.value;
+          saveLocal();
+          await syncBookingToFirebase(booking);
+          renderBookings();
+        };
 
-    const q = new URLSearchParams(window.location.search);
-    if (q.get("mode") === "client") {
-      document.getElementById("btnDriver").classList.add("hidden");
-      let hits = 0;
-      document.getElementById("logoTap").addEventListener("click", () => {
-        hits += 1;
-        if (hits >= 5) {
-          hits = 0;
-          document.getElementById("btnDriver").classList.remove("hidden");
-          setMode("driver");
+        const activeUrl = isSafeUrl(booking.stripeLink)
+          ? booking.stripeLink.trim()
+          : (isSafeUrl(settings.defaultStripeLink) ? settings.defaultStripeLink.trim() : "");
+
+        if (activeUrl) {
+          openBtn.onclick = () => window.open(activeUrl, "_blank", "noopener,noreferrer");
+          copyBtn.onclick = async () => {
+            await navigator.clipboard?.writeText(activeUrl);
+            copyBtn.textContent = "Copiado";
+            setTimeout(() => { copyBtn.textContent = "Copiar enlace"; }, 1400);
+          };
         }
       });
     }
 
-    renderUi();
-    pullCloudBookings(false);
-    setInterval(() => {
-      if (!document.getElementById("driverView").classList.contains("hidden")) {
-        pullCloudBookings(false);
+    function renderQR() {
+      const url = document.getElementById("qrUrlInput").value.trim() || settings.qrUrl;
+      document.getElementById("qrDriverLabel").textContent = `${settings.driver} · ${settings.whatsapp}`;
+      document.getElementById("qrTextLabel").textContent = url;
+      const canvas = document.getElementById("qrCanvas");
+      const ctx = canvas.getContext("2d");
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      };
+      img.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(url)}`;
+    }
+
+    function switchView(mode) {
+      const clientView = document.getElementById("clientView");
+      const driverView = document.getElementById("driverView");
+      const btnClient = document.getElementById("btnClientView");
+      const btnDriver = document.getElementById("btnDriverView");
+      if (mode === "driver") {
+        clientView.classList.add("hidden");
+        driverView.classList.remove("hidden");
+        btnDriver.classList.add("primary");
+        btnClient.classList.remove("primary");
+      } else {
+        driverView.classList.add("hidden");
+        clientView.classList.remove("hidden");
+        btnClient.classList.add("primary");
+        btnDriver.classList.remove("primary");
       }
-    }, 15000);
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+    function escapeAttr(s) {
+      return escapeHtml(s).replace(/`/g, "&#96;");
+    }
+
+    // Eventos
+    document.getElementById("btnClientView").onclick = () => switchView("client");
+    document.getElementById("btnDriverView").onclick = () => switchView("driver");
+    document.getElementById("brandLogo").onclick = () => {
+      logoClicks += 1;
+      if (logoClicks >= 5) {
+        logoClicks = 0;
+        switchView("driver");
+      }
+    };
+
+    document.getElementById("cKm").oninput = renderEstimate;
+    document.getElementById("qrUrlInput").oninput = (e) => {
+      settings.qrUrl = e.target.value.trim();
+      saveLocal();
+      renderQR();
+    };
+
+    document.getElementById("btnSaveSettings").onclick = async () => {
+      const stripeDefault = document.getElementById("sStripeDefault").value.trim();
+      if (stripeDefault && !isSafeUrl(stripeDefault)) {
+        alert("El enlace de Stripe por defecto debe empezar por https://");
+        return;
+      }
+      settings = {
+        ...settings,
+        driver: document.getElementById("sDriver").value.trim() || "Jonathan",
+        whatsapp: document.getElementById("sWhatsapp").value.trim() || "+34653499260",
+        vehicle: document.getElementById("sVehicle").value.trim() || "Berlina Ejecutiva · BMW Serie 1",
+        capacity: document.getElementById("sCapacity").value.trim(),
+        baseFare: Number(document.getElementById("sBaseFare").value) || 0,
+        perKm: Number(document.getElementById("sPerKm").value) || 0,
+        defaultStripeLink: stripeDefault
+      };
+      saveLocal();
+      await syncSettingsToFirebase();
+      hydrateUI();
+    };
+
+    document.getElementById("btnSyncFirebase").onclick = async () => {
+      settings.firebaseUrl = cleanFbBase(document.getElementById("fbUrl").value);
+      saveLocal();
+      await pullFromFirebase();
+    };
+
+    document.getElementById("btnSubmitBooking").onclick = async () => {
+      const name = document.getElementById("cName").value.trim();
+      const phone = document.getElementById("cPhone").value.trim();
+      const pickup = document.getElementById("cPickup").value.trim();
+      const dropoff = document.getElementById("cDropoff").value.trim();
+      const km = Number(document.getElementById("cKm").value) || 0;
+      const date = document.getElementById("cDate").value;
+
+      if (!name || !pickup || !dropoff) {
+        alert("Completa nombre, recogida y destino.");
+        return;
+      }
+
+      const booking = {
+        id: `bk_${Date.now()}`,
+        name,
+        phone,
+        pickup,
+        dropoff,
+        km,
+        date,
+        total: calculateFare(km),
+        paymentStatus: "pending",
+        stripeLink: "",
+        createdAt: Date.now()
+      };
+
+      bookings.unshift(booking);
+      saveLocal();
+      try { await syncBookingToFirebase(booking); } catch {}
+      renderBookings();
+
+      const payUrl = isSafeUrl(settings.defaultStripeLink) ? `\nPago Stripe: ${settings.defaultStripeLink.trim()}` : "";
+      const text = encodeURIComponent(
+        `Hola ${settings.driver}, solicito traslado A+ DRIVE:\n` +
+        `Pasajero: ${name} (${phone})\n` +
+        `Ruta: ${pickup} → ${dropoff}\n` +
+        `Fecha: ${date || "Por confirmar"}\n` +
+        `Estimación: ${booking.total.toFixed(2)} €${payUrl}`
+      );
+      const waDigits = (settings.whatsapp || "").replace(/[^\d]/g, "");
+      const feedback = document.getElementById("clientBookingFeedback");
+      feedback.classList.remove("hidden");
+      feedback.textContent = "Reserva registrada. Abriendo WhatsApp...";
+      window.open(`https://wa.me/${waDigits}?text=${text}`, "_blank", "noopener,noreferrer");
+    };
+
+    // Inicialización
+    const params = new URLSearchParams(window.location.search);
+    hydrateUI();
+    if (params.get("mode") === "driver") {
+      switchView("driver");
+    } else if (params.get("mode") === "client") {
+      document.getElementById("btnDriverView").classList.add("hidden");
+      switchView("client");
+    }
+    pullFromFirebase();
   </script>
 </body>
 </html>
